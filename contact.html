@@ -139,6 +139,7 @@
     .form-note a { color: rgba(255,255,255,0.6); }
     .form-note a:hover { color: var(--color-accent); }
     .contact-section { scroll-margin-top: 5rem; }
+    .contact-form { scroll-margin-top: 7rem; }
   </style>
 </head>
 <body>
@@ -407,7 +408,17 @@
         var alt = document.getElementById('bk-altitude'), med = document.getElementById('bk-media');
         (t.altitudes || []).forEach(function (a) { alt.add(new Option(a.feet + ' (' + a.price + ')', a.feet)); });
         ((t.media && t.media.packages) || []).forEach(function (p) { med.add(new Option(p.name + ' (' + p.price + ')', p.name)); });
-      }).catch(function () {});
+      }).catch(function () {}).then(landOnForm);
+
+      // Booking and voucher links land on the form, once the address and map above it have loaded
+      function landOnForm() {
+        if (location.hash !== '#enquire' || moved) return;
+        document.getElementById(window.innerWidth < 1024 ? 'contact-form' : 'enquire').scrollIntoView({ behavior: 'instant', block: 'start' });
+      }
+      var moved = false;
+      ['wheel', 'touchstart', 'keydown'].forEach(function (ev) {
+        window.addEventListener(ev, function () { moved = true; }, { passive: true, once: true });
+      });
 
       // Booking fields are folded into the message so the Worker needs no changes
       function bookingDetails() {
