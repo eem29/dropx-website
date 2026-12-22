@@ -139,7 +139,7 @@
     .form-note a { color: rgba(255,255,255,0.6); }
     .form-note a:hover { color: var(--color-accent); }
     .contact-section { scroll-margin-top: 5rem; }
-    .contact-form { scroll-margin-top: 7rem; }
+    .contact-form-target { scroll-margin-top: 8rem; }
   </style>
 </head>
 <body>
@@ -411,11 +411,19 @@
       }).catch(function () {}).then(landOnForm);
 
       // Booking and voucher links land on the form, once the address and map above it have loaded
+      // On phones the form sits below the details, so #enquire moves to it (the browser's own jump then agrees)
+      var moved = false, target = document.getElementById('enquire');
+      if (location.hash === '#enquire' && window.innerWidth <= 900) {
+        target.removeAttribute('id');
+        target = form.parentNode;
+        target.id = 'enquire';
+        target.classList.add('contact-form-target');
+      }
       function landOnForm() {
         if (location.hash !== '#enquire' || moved) return;
-        document.getElementById(window.innerWidth < 1024 ? 'contact-form' : 'enquire').scrollIntoView({ behavior: 'instant', block: 'start' });
+        target.scrollIntoView({ behavior: 'instant', block: 'start' });
       }
-      var moved = false;
+      window.addEventListener('load', function () { setTimeout(landOnForm, 150); });
       ['wheel', 'touchstart', 'keydown'].forEach(function (ev) {
         window.addEventListener(ev, function () { moved = true; }, { passive: true, once: true });
       });
