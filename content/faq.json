@@ -11,27 +11,27 @@
         {
           "question": "Is there a weight limit?",
           "answer": "The limit is 100kg. If you're over 95kg, give us a call before you book so we can match you with the right instructor. We'll weigh you at check-in.",
-          "placeholder": true
+          "placeholder": false
         },
         {
           "question": "How old do I need to be?",
           "answer": "The minimum age is 12. Under 18s need a parent or guardian to sign on the day. There's no upper age limit if you're in good health.",
-          "placeholder": true
+          "placeholder": false
         },
         {
           "question": "Can I jump if I have a medical condition or injury?",
           "answer": "Often, yes, but tell us first. Let us know about any medical conditions or recent injuries when you book and we'll talk it through with you. You can't jump within 24 hours of scuba diving.",
-          "placeholder": true
+          "placeholder": false
         },
         {
           "question": "Can my friends and I jump together?",
           "answer": "Yes. Book together and we'll do our best to get you on the same load. Groups are welcome, get in touch for group bookings.",
-          "placeholder": true
+          "placeholder": false
         },
         {
           "question": "Do you sell gift vouchers?",
-          "answer": "Yes. Vouchers can be used for any tandem altitude and camera package. See <a href=\"vouchers.html\">gift vouchers</a>.",
-          "placeholder": true
+          "answer": "Yes. You can buy one for The 12,000 or The 9,000. They're valid for 12 months and can be transferred. Photo and video can be added when the jump is booked. See <a href=\"vouchers.html\">gift vouchers</a>.",
+          "placeholder": false
         }
       ]
     },
@@ -41,7 +41,7 @@
         {
           "question": "How long does it take?",
           "answer": "Allow about 3 hours at the drop zone. The briefing takes around 20 minutes, the flight to altitude around 15 to 20 minutes, and weather or aircraft loads can add time.",
-          "placeholder": true
+          "placeholder": false
         },
         {
           "question": "What should I wear?",
@@ -56,7 +56,7 @@
         {
           "question": "Should I eat before I jump?",
           "answer": "Yes. Have a light meal before you arrive and drink plenty of water.",
-          "placeholder": true
+          "placeholder": false
         },
         {
           "question": "What does freefall feel like?",
@@ -71,7 +71,7 @@
         {
           "question": "Can friends and family watch?",
           "answer": "Yes. Spectators are welcome to come and watch the landings.",
-          "placeholder": true
+          "placeholder": false
         }
       ]
     },
@@ -81,17 +81,17 @@
         {
           "question": "How safe is tandem skydiving?",
           "answer": "Tandem skydiving has a strong safety record. Every rig carries a main and reserve parachute and an automatic activation device that deploys the reserve if needed. Our tandem instructors are rated and current, and DropX operates under New Zealand Civil Aviation rules.",
-          "placeholder": true
+          "placeholder": false
         },
         {
           "question": "What happens if the weather is bad?",
           "answer": "We only jump in safe conditions. If wind, cloud or rain stops jumping on your day, we'll move you to another day at no cost, or refund you if that doesn't work.",
-          "placeholder": true
+          "placeholder": false
         },
         {
           "question": "What is your cancellation policy?",
-          "answer": "See our <a href=\"terms.html\">booking terms</a> for the full cancellation and refund policy.",
-          "placeholder": true
+          "answer": "See our <a href=\"terms.html\">booking terms</a> for changes, cancellations and refunds.",
+          "placeholder": false
         }
       ]
     },
@@ -104,14 +104,14 @@
           "placeholder": false
         },
         {
-          "question": "What's the difference between The Full Send and The Memory?",
-          "answer": "The Full Send is video and photos. The Memory is video only. Both capture your jump from the exit and freefall to the parachute opening. See <a href=\"media.html\">photo and video</a>.",
-          "placeholder": true
+          "question": "What's the difference between the camera packages?",
+          "answer": "Instructor Video is filmed by your instructor with a camera on their wrist, and you can add photos to it. Personal Videographer + Photos gives you your own videographer, who jumps with you and films from outside. The Full Send is both, plus photos. See <a href=\"media.html\">photo and video</a>.",
+          "placeholder": false
         },
         {
           "question": "How do I get my photos and video?",
           "answer": "We send them to you by download link after your jump.",
-          "placeholder": true
+          "placeholder": false
         }
       ]
     },

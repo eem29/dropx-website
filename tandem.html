@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
   <title>Tandem Skydive Canterbury: Prices and Info | Skydive DropX</title>
   <meta name="description" content="Tandem skydiving in Canterbury, NZ. Altitudes and prices, what is included, who can jump, and how the day works. No experience needed. Book online.">
   <link rel="canonical" href="https://skydivedropx.com/tandem.html">
@@ -43,6 +42,7 @@
     .where-list dd { font-size: 0.95rem; line-height: 1.6; color: rgba(255,255,255,0.88); }
     .where-list a { color: var(--color-text); }
     .where-list a:hover { color: var(--color-accent); }
+    .where-map { display: block; width: 100%; height: 260px; margin-top: 0.75rem; border: 0; border-radius: 8px; }
     .faq-mini { display: grid; gap: 0.6rem; margin-bottom: var(--s-4); }
     .faq-mini details { padding: 0; }
     .faq-mini summary { cursor: pointer; list-style: none; padding: 1rem 1.25rem; font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; letter-spacing: 0.01em; display: flex; justify-content: space-between; gap: 1rem; align-items: center; border-radius: 8px; }
@@ -96,7 +96,7 @@
           <span class="nav-panel-label">Skydive</span>
           <ul class="nav-panel-list" role="list">
             <li><a href="tandem.html" class="active" aria-current="page">Tandem</a><span class="nav-panel-sub">The 12,000 and The 9,000</span></li>
-            <li><a href="media.html">Photo &amp; Video</a><span class="nav-panel-sub">The Full Send and The Memory</span></li>
+            <li><a href="media.html">Photo &amp; Video</a><span class="nav-panel-sub">Instructor video to The Full Send</span></li>
             <li><a href="learn.html">Learn to Skydive</a><span class="nav-panel-sub">The First Step: AFF</span></li>
             <li><a href="vouchers.html">The Gift</a><span class="nav-panel-sub">Gift vouchers</span></li>
           </ul>
@@ -155,7 +155,7 @@
       <div class="fb-content fb-content--center">
         <span class="section-eyebrow reveal">Altitudes and prices</span>
         <h2 class="section-headline section-headline--md reveal reveal-d1" id="prices-headline">Choose your drop.</h2>
-        <p class="section-body drop-section-intro reveal reveal-d2">Every tandem includes your briefing, all gear and the jump itself. Prices are per person. Add photo and video when you book.</p>
+        <p class="section-body drop-section-intro reveal reveal-d2">Every tandem includes your briefing, all gear and the jump itself. Prices are per person. Add photo and video when you book. Online bookings add a FareHarbor booking fee, shown at checkout.</p>
         <div class="drop-grid" id="alt-grid">
           <article class="glass drop-card"><div class="drop-card-body"><span class="drop-label">The Drop</span><p class="drop-line">The 12,000 and The 9,000.</p><p class="story-p">Call us on (027) 2929951 for current prices.</p></div></article>
         </div>
@@ -223,7 +223,7 @@
         <div class="fb-text">
           <span class="section-eyebrow reveal">Photo and video</span>
           <h2 class="section-headline section-headline--md reveal reveal-d1" id="cam-headline">Want the footage?</h2>
-          <p class="section-body reveal reveal-d2">The skydive is over in minutes. The memory isn't. You can't take your own camera, so add The Full Send for video and photos, or The Memory for video.</p>
+          <p class="section-body reveal reveal-d2">The skydive is over in minutes. The memory isn't. You can't take your own camera, so pick a package, from instructor video to The Full Send.</p>
           <ul class="media-rows" id="media-rows" role="list"></ul>
           <div class="btn-row reveal reveal-d3">
             <a href="media.html" class="ghost-btn">Compare the packages <span aria-hidden="true">→</span></a>
@@ -346,8 +346,8 @@
       DX.render('/content/tandem.json', document.getElementById('where-list'), function (t) {
         var l = t.location || {};
         var map = l.map_url ? ' <a href="' + esc(l.map_url) + '" target="_blank" rel="noopener">Open in Google Maps</a>' : '';
-        return '<div><dt>Location</dt><dd>' + DX.phTag(l.placeholder) + '<br>' + esc(l.address) + ', ' + esc(l.area) + '.' + map + '</dd></div>' +
-          '<div><dt>Getting here</dt><dd>' + esc(l.directions) + '</dd></div>' +
+        return '<div><dt>Location</dt><dd>' + (l.address ? esc(l.address) + ', ' : '') + esc(l.area) + '.' + map + DX.mapEmbed(l) + '</dd></div>' +
+          (l.directions ? '<div><dt>Getting here</dt><dd>' + esc(l.directions) + '</dd></div>' : '') +
           '<div><dt>Jump days</dt><dd>' + esc(t.jump_days) + '</dd></div>' +
           '<div><dt>Friends and family</dt><dd>' + esc(l.spectators) + '</dd></div>';
       });

@@ -25,8 +25,14 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   };
 
-  DX.phTag = function (flag) {
-    return flag ? '<span class="ph-tag">Placeholder</span>' : '';
+  // "placeholder" flags stay in the JSON as a to-confirm list for the CMS; nothing shows on the site
+  DX.phTag = function () { return ''; };
+
+  // Google map for the drop zone address in tandem.json (nothing if the address is blank)
+  DX.mapEmbed = function (l) {
+    if (!l || !l.address) return '';
+    return '<iframe class="where-map" title="Map to Skydive DropX" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=' +
+      encodeURIComponent(l.address + ', New Zealand') + '&output=embed"></iframe>';
   };
 
   // Render into a container, or leave its hard-coded fallback content in place.
@@ -196,7 +202,7 @@
       return (m.packages || []).map(function (p, i) {
         return '<li class="glass media-row reveal reveal-d' + Math.min(i + 1, 3) + (p.popular ? ' glass--hi' : '') + '">' +
           '<span><span class="media-row-name">' + esc(p.name) + '</span><span class="media-row-tag">' + esc(p.tag) + '</span></span>' +
-          '<span class="card-price">' + (p.placeholder ? '<span class="ph-tag" style="margin:0 0.6rem 0 0">Placeholder</span>' : '') + esc(p.price) + '</span>' +
+          '<span class="card-price">' + esc(p.price) + '</span>' +
         '</li>';
       }).join('');
     });

@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
   <title>Book a Tandem or Get in Touch | Skydive DropX</title>
   <meta name="description" content="Book a tandem skydive in Canterbury or get in touch with Skydive DropX about gift vouchers, the AFF course, sport jumping, coaching or demo jumps.">
   <link rel="canonical" href="https://skydivedropx.com/contact.html">
@@ -81,6 +80,8 @@
     .contact-detail-label { font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.35); }
     .contact-detail-value { font-family: var(--font-body); font-size: 1rem; color: var(--color-text); }
     .contact-detail-value a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.15); transition: border-color 0.2s ease; }
+    .contact-directions { display: block; margin-top: 0.5rem; font-size: 0.95rem; line-height: 1.6; color: rgba(255,255,255,0.75); }
+    .where-map { display: block; width: 100%; height: 260px; margin-top: 0.75rem; border: 0; border-radius: 8px; }
     .contact-detail-value a:hover { border-color: var(--color-accent); color: var(--color-accent); }
 
     /* Form */
@@ -175,7 +176,7 @@
           <span class="nav-panel-label">Skydive</span>
           <ul class="nav-panel-list" role="list">
             <li><a href="tandem.html">Tandem</a><span class="nav-panel-sub">The 12,000 and The 9,000</span></li>
-            <li><a href="media.html">Photo &amp; Video</a><span class="nav-panel-sub">The Full Send and The Memory</span></li>
+            <li><a href="media.html">Photo &amp; Video</a><span class="nav-panel-sub">Instructor video to The Full Send</span></li>
             <li><a href="learn.html">Learn to Skydive</a><span class="nav-panel-sub">The First Step: AFF</span></li>
             <li><a href="vouchers.html">The Gift</a><span class="nav-panel-sub">Gift vouchers</span></li>
           </ul>
@@ -238,7 +239,7 @@
             </li>
             <li class="contact-detail">
               <span class="contact-detail-label">Location</span>
-              <span class="contact-detail-value">Canterbury, New Zealand</span>
+              <span class="contact-detail-value" id="contact-location">13 Selwyn Lake Road, Leeston, Canterbury, New Zealand</span>
             </li>
             <li class="contact-detail">
               <span class="contact-detail-label">Jump days</span>
@@ -397,8 +398,12 @@
       subject.addEventListener('change', syncBooking);
       syncBooking();
 
-      // Altitude and camera options come from tandem.json
+      // Address, directions and map, then altitude and camera options, all from tandem.json
       DX.load('/content/tandem.json').then(function (t) {
+        var l = t.location || {}, esc = DX.esc;
+        if (l.address) document.getElementById('contact-location').innerHTML = esc(l.address) + ', ' + esc(l.area) +
+          (l.map_url ? '. <a href="' + esc(l.map_url) + '" target="_blank" rel="noopener">Open in Google Maps</a>' : '') +
+          (l.directions ? '<span class="contact-directions">' + esc(l.directions) + '</span>' : '') + DX.mapEmbed(l);
         var alt = document.getElementById('bk-altitude'), med = document.getElementById('bk-media');
         (t.altitudes || []).forEach(function (a) { alt.add(new Option(a.feet + ' (' + a.price + ')', a.feet)); });
         ((t.media && t.media.packages) || []).forEach(function (p) { med.add(new Option(p.name + ' (' + p.price + ')', p.name)); });
